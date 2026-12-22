@@ -17,7 +17,8 @@
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
 
-    --color-background: var(--background);
+    --color-background: #f7f3ee;
+    --color-background-dark: #1f2937;
     --color-foreground: var(--foreground);
 
     --color-card: var(--card);
@@ -26,16 +27,16 @@
     --color-popover: var(--popover);
     --color-popover-foreground: var(--popover-foreground);
 
-    --color-primary: var(--primary);
+    --color-primary: #f2a9c5;
     --color-primary-foreground: var(--primary-foreground);
 
-    --color-secondary: var(--secondary);
+    --color-secondary: #f6cddd;
     --color-secondary-foreground: var(--secondary-foreground);
 
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
 
-    --color-accent: var(--accent);
+    --color-accent: #94ddff;
     --color-accent-foreground: var(--accent-foreground);
 
     --color-destructive: var(--destructive);
