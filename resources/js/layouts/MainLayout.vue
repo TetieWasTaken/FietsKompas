@@ -106,6 +106,15 @@ const navigation = [
                 <h1 className="inline-flex items-center gap-2 text-muted">
                     Een gemiddelde fietser
                 </h1>
+                <label for="search" class="sr-only">Zoek een route</label>
+                <div class="flex items-center gap-3 rounded-lg bg-primary px-3 py-2">
+                    <button
+                        id="search"
+                        class="min-w-0 flex-1 bg-transparent text-xl font-bold text-background-dark outline-none appearance-none"
+                    >
+                        zoek
+                    </button>
+                </div>
             </nav>
         </aside>
 
