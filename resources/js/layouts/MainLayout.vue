@@ -95,6 +95,16 @@ const navigation = [
                         Retourrit
                     </button>
                 </div>
+                <h1 className="inline-flex items-center gap-2 text-background-dark">
+                    18 km/u
+                </h1>
+                <!-- TODO: dynamic slider colour -->
+                <input type="range" min="4" max="25" value="18" class="w-full h-2 appearance-none rounded-full bg-gray-700 cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white
+ [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-black [&::-moz-range-thumb]:bg-white
+" id="speed">
+                <h1 className="inline-flex items-center gap-2 text-muted">
+                    Een gemiddelde fietser
+                </h1>
             </nav>
         </aside>
 
