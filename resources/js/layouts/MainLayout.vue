@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from "@inertiajs/vue3";
-import { Menu, Route, Search, ParkingCircle, Lightbulb, Plus } from "@lucide/vue";
+import { Menu, Route, Search, ParkingCircle, Lightbulb, Plus, ChevronDown } from "@lucide/vue";
 import { ref } from "vue";
 
 const mobileMenuOpen = ref(false);
@@ -73,6 +73,17 @@ const navigation = [
                         placeholder="Zoeken..."
                         class="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
                     />
+                </div>
+                <h1 class="font-medium text-lg text-background-dark">Extra opties</h1>
+                <label for="algorithm" class="sr-only">Route-algoritme</label>
+                <div class="flex items-center gap-3 rounded-lg bg-white px-3 py-2">
+                    <select
+                        id="algorithm"
+                        class="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500 appearance-none"
+                    >
+                        <option value="">Snelste route</option>
+                    </select>
+                    <ChevronDown class="size-5 shrink-0 text-slate-500" aria-hidden="true" />
                 </div>
             </nav>
         </aside>
