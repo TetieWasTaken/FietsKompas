@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from "@inertiajs/vue3";
-import { Menu, Route, Search, ParkingCircle, Lightbulb } from "@lucide/vue";
+import { Menu, Route, Search, ParkingCircle, Lightbulb, Plus } from "@lucide/vue";
 import { ref } from "vue";
 
 const mobileMenuOpen = ref(false);
@@ -59,6 +59,10 @@ const navigation = [
                         class="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
                     />
                 </div>
+                <h1 className="inline-flex items-center gap-2 text-background-dark">
+                    <Plus className="size-5 shrink-0 text-slate-500" aria-hidden="true" />
+                    Via-punt toevoegen
+                </h1>
                 <h1 class="font-bold text-lg text-background-dark">Naar</h1>
                 <label for="arrival" class="sr-only">Aankomstlocatie</label>
                 <div class="flex items-center gap-3 rounded-lg bg-white px-3 py-2">
