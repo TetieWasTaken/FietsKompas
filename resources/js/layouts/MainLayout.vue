@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from "@inertiajs/vue3";
-import { Menu, Route, Search, ParkingCircle, Lightbulb, Plus, ChevronDown } from "@lucide/vue";
+import { Menu, Route, Search, ParkingCircle, Lightbulb, Plus, ChevronDown, LucideRefreshCw } from "@lucide/vue";
 import { ref } from "vue";
 
 const mobileMenuOpen = ref(false);
@@ -84,6 +84,16 @@ const navigation = [
                         <option value="">Snelste route</option>
                     </select>
                     <ChevronDown class="size-5 shrink-0 text-slate-500" aria-hidden="true" />
+                </div>
+                <label for="type" class="sr-only">Routetype</label>
+                <div class="flex items-center gap-3 rounded-lg bg-background-dark px-3 py-2">
+                    <LucideRefreshCw class="size-5 shrink-0 text-primary" aria-hidden="true" />
+                    <button
+                        id="type"
+                        class="min-w-0 flex-1 bg-transparent text-left text-sm text-primary outline-none appearance-none"
+                    >
+                        Retourrit
+                    </button>
                 </div>
             </nav>
         </aside>
