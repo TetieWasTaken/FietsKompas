@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from "@inertiajs/vue3";
-import { Menu, MapPin, Route, ParkingCircle, Lightbulb } from "@lucide/vue";
+import { Menu, Route, Search, ParkingCircle, Lightbulb } from "@lucide/vue";
 import { ref } from "vue";
 
 const mobileMenuOpen = ref(false);
@@ -47,14 +47,17 @@ const navigation = [
             class="fixed bottom-0 left-0 top-16 z-20 w-64 text-slate border-r border-slate-200 bg-secondary p-4 transition-transform lg:translate-x-0"
             :class="mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'"
         >
-            <nav class="space-y-1">
+            <nav class="space-y-2">
                 <h1 class="font-bold text-lg text-background-dark">Van</h1>
-                <div
-                    key="zoeken"
-                    class="translate-x-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium bg-white hover:bg-slate-100 text-slate-200"
-                >
-                    <component Route class="size-5 text-slate-500" />
-                    Zoeken...
+                <label for="departure" class="sr-only">Vertreklocatie</label>
+                <div class="flex items-center gap-3 rounded-lg bg-white px-3 py-2">
+                    <Search class="size-5 shrink-0 text-slate-500" aria-hidden="true" />
+                    <input
+                        id="departure"
+                        type="text"
+                        placeholder="Zoeken..."
+                        class="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
+                    />
                 </div>
             </nav>
         </aside>
