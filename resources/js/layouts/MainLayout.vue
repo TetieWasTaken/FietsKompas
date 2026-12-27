@@ -59,6 +59,17 @@ const navigation = [
                         class="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
                     />
                 </div>
+                <h1 class="font-bold text-lg text-background-dark">Naar</h1>
+                <label for="arrival" class="sr-only">Aankomstlocatie</label>
+                <div class="flex items-center gap-3 rounded-lg bg-white px-3 py-2">
+                    <Search class="size-5 shrink-0 text-slate-500" aria-hidden="true" />
+                    <input
+                        id="arrival"
+                        type="text"
+                        placeholder="Zoeken..."
+                        class="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
+                    />
+                </div>
             </nav>
         </aside>
 
