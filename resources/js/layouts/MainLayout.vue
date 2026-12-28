@@ -33,12 +33,12 @@ const navigation = [
                 </Link>
 
                 <nav class="ml-auto flex items-center gap-3">
-                    <Link
-                        href="/login"
-                        class="rounded-md px-3 py-2 text-base font-medium hover:bg-slate-100"
+                    <div
+                        class="flex rounded-md px-3 py-2 text-base font-medium cursor-pointer"
                     >
-                        NL
-                    </Link>
+                        <h1 class="font-extrabold">NL</h1>
+                        <ChevronDown class="size-6 shrink-0" aria-hidden="true" />
+                    </div>
                 </nav>
             </div>
         </header>
