@@ -29,7 +29,7 @@ const navigation = [
                 </button>
 
                 <Link href="/" class="flex items-center gap-2 font-bold">
-                    <span>FietsKompas</span>
+                    <span class="text-3xl">FietsKompas</span>
                 </Link>
 
                 <nav class="ml-auto flex items-center gap-3">
