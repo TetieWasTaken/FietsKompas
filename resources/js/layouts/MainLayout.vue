@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { Link } from "@inertiajs/vue3";
-import { Menu, Route, Search, ParkingCircle, Lightbulb, Plus, ChevronDown, LucideRefreshCw } from "@lucide/vue";
+import { Menu, Route, Search, Info, Newspaper, Plus, ChevronDown, LucideRefreshCw } from "@lucide/vue";
 import { ref } from "vue";
 
 const mobileMenuOpen = ref(false);
 
 const navigation = [
-    { name: "Routes", href: "/routes", icon: Route },
-    { name: "Parkeren", href: "/parking", icon: ParkingCircle },
-    { name: "Tips", href: "/tips", icon: Lightbulb },
+    { name: "Fietsnieuws", href: "/nieuws", icon: Newspaper },
+    { name: "Fietsroutes", href: "/routes", icon: Route },
+    { name: "Over", href: "/over", icon: Info },
 ];
 </script>
 
@@ -31,6 +31,21 @@ const navigation = [
                 <Link href="/" class="flex items-center gap-2 font-bold">
                     <span class="text-3xl">FietsKompas</span>
                 </Link>
+
+                <nav
+                    class="absolute left-1/2 hidden -translate-x-1/2 items-center rounded-lg bg-primary p-1 md:flex"
+                    aria-label="Hoofdnavigatie"
+                >
+                    <Link
+                        v-for="item in navigation"
+                        :key="item.name"
+                        :href="item.href"
+                        class="flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold text-background-dark hover:bg-white/20"
+                    >
+                        <component :is="item.icon" class="size-4" aria-hidden="true" />
+                        {{ item.name }}
+                    </Link>
+                </nav>
 
                 <nav class="ml-auto flex items-center gap-3">
                     <div
