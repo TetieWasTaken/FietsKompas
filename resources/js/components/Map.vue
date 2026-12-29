@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import * as L from 'leaflet';
+import type * as Leaflet from 'leaflet';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import 'leaflet/dist/leaflet.css';
 
 const mapElement = ref<HTMLDivElement | null>(null);
-let map: L.Map | null = null;
+let map: Leaflet.Map | null = null;
 
-onMounted(() => {
+onMounted(async () => {
     if (!mapElement.value) return;
+
+    const L = await import('leaflet');
 
     map = L.map(mapElement.value).setView([52.0907, 5.1214], 12);
 
@@ -20,6 +22,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
     map?.remove();
+    map = null;
 });
 </script>
 
