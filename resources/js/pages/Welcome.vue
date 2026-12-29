@@ -1,12 +1,19 @@
 <script setup lang="ts">
 import MainLayout from '@/layouts/MainLayout.vue';
 import Map from '@/components/Map.vue';
+import LocationFinder from "@/components/LocationFinder.vue";
 
 import { Head } from '@inertiajs/vue3';
 import { ChevronDown, LucideRefreshCw, Plus, Search } from '@lucide/vue';
 import { ref } from 'vue';
 
+type Place = { label: string; lat: number; lon: number };
+
+
 const mobileMenuOpen = ref(false);
+const departurePlace = ref<Place | null>(null);
+const arrivalPlace = ref<Place | null>(null);
+
 </script>
 
 <template>
@@ -23,21 +30,13 @@ const mobileMenuOpen = ref(false);
         >
             <nav class="space-y-2">
                 <h1 class="text-lg font-bold text-background-dark">Van</h1>
-                <label for="departure" class="sr-only">Vertreklocatie</label>
-                <div
-                    class="flex items-center gap-3 rounded-lg bg-white px-3 py-2"
-                >
-                    <Search
-                        class="size-5 shrink-0 text-slate-500"
-                        aria-hidden="true"
-                    />
-                    <input
-                        id="departure"
-                        type="text"
-                        placeholder="Zoeken..."
-                        class="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
-                    />
-                </div>
+                <LocationFinder
+                    id="departure"
+                    label="Vertreklocatie"
+                    @select="departurePlace = $event"
+                />
+
+
                 <h1 class="inline-flex items-center gap-2 text-background-dark">
                     <Plus
                         class="size-5 shrink-0 text-slate-500"
@@ -46,21 +45,11 @@ const mobileMenuOpen = ref(false);
                     Via-punt toevoegen
                 </h1>
                 <h1 class="text-lg font-bold text-background-dark">Naar</h1>
-                <label for="arrival" class="sr-only">Aankomstlocatie</label>
-                <div
-                    class="flex items-center gap-3 rounded-lg bg-white px-3 py-2"
-                >
-                    <Search
-                        class="size-5 shrink-0 text-slate-500"
-                        aria-hidden="true"
-                    />
-                    <input
-                        id="arrival"
-                        type="text"
-                        placeholder="Zoeken..."
-                        class="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500"
-                    />
-                </div>
+                <LocationFinder
+                    id="arrival"
+                    label="Aankomstlocatie"
+                    @select="departurePlace = $event"
+                />
                 <h1 class="text-lg font-medium text-background-dark">
                     Extra opties
                 </h1>
