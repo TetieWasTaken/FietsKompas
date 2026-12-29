@@ -114,7 +114,7 @@ const arrivalPlace = ref<Place | null>(null);
         </aside>
 
         <section class="h-[calc(100dvh-4rem)]">
-            <Map />
+            <Map :start="departurePlace" :end="arrivalPlace" />
         </section>
     </MainLayout>
 </template>

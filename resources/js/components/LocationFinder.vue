@@ -135,6 +135,7 @@ onBeforeUnmount(() => {
 
 <template>
     <div class="relative">
+        <!-- TODO: make label short -->
         <label :for="id" class="sr-only">{{ label }}</label>
 
         <div class="flex items-center gap-3 rounded-lg bg-white px-3 py-2">
