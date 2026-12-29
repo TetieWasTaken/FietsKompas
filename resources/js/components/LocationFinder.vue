@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
             <li v-for="place in suggestions" :key="`${place.lat},${place.lon}`">
                 <button
                     type="button"
-                    class="w-full px-3 py-2 text-left text-sm hover:bg-slate-100 text-slate-900"
+                    class="w-full px-3 py-2 text-left text-sm text-slate-900 hover:bg-slate-100"
                     @click="selectPlace(place)"
                 >
                     {{ place.label }}
@@ -176,7 +176,12 @@ onBeforeUnmount(() => {
             {{ errorMessage }}
         </p>
         <p
-            v-if="!loading && query.trim().length >= 3 && !suggestions.length && !errorMessage"
+            v-if="
+                !loading &&
+                query.trim().length >= 3 &&
+                !suggestions.length &&
+                !errorMessage
+            "
             class="mt-1 text-sm text-slate-600"
         >
             Geen resultaten gevonden.

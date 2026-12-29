@@ -5,7 +5,6 @@ import 'leaflet/dist/leaflet.css';
 
 type Place = { label: string; lat: number; lon: number };
 
-
 const props = defineProps<{
     start: Place | null;
     end: Place | null;
@@ -28,7 +27,9 @@ function updateMarkers() {
             color: '#b91c1c',
             fillColor: '#ef4444',
             fillOpacity: 1,
-        }).bindTooltip('Vertreklocatie').addTo(markers);
+        })
+            .bindTooltip('Vertreklocatie')
+            .addTo(markers);
     }
 
     if (props.end) {
@@ -37,7 +38,9 @@ function updateMarkers() {
             color: '#15803d',
             fillColor: '#22c55e',
             fillOpacity: 1,
-        }).bindTooltip('Aankomstlocatie').addTo(markers);
+        })
+            .bindTooltip('Aankomstlocatie')
+            .addTo(markers);
     }
 }
 
@@ -63,12 +66,7 @@ onBeforeUnmount(() => {
     map = null;
 });
 
-watch(
-    () => [props.start, props.end],
-    updateMarkers,
-    { deep: true },
-);
-
+watch(() => [props.start, props.end], updateMarkers, { deep: true });
 </script>
 
 <template>

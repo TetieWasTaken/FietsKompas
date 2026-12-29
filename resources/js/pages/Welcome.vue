@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import MainLayout from '@/layouts/MainLayout.vue';
 import Map from '@/components/Map.vue';
-import LocationFinder from "@/components/LocationFinder.vue";
+import LocationFinder from '@/components/LocationFinder.vue';
 
 import { Head } from '@inertiajs/vue3';
 import { ChevronDown, LucideRefreshCw, Plus, Search } from '@lucide/vue';
@@ -9,11 +9,9 @@ import { ref } from 'vue';
 
 type Place = { label: string; lat: number; lon: number };
 
-
 const mobileMenuOpen = ref(false);
 const departurePlace = ref<Place | null>(null);
 const arrivalPlace = ref<Place | null>(null);
-
 </script>
 
 <template>
@@ -35,7 +33,6 @@ const arrivalPlace = ref<Place | null>(null);
                     label="Vertreklocatie"
                     @select="departurePlace = $event"
                 />
-
 
                 <h1 class="inline-flex items-center gap-2 text-background-dark">
                     <Plus
