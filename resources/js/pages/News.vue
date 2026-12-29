@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import MainLayout from "@/layouts/MainLayout.vue";
+import MainLayout from '@/layouts/MainLayout.vue';
 
-import { Head } from "@inertiajs/vue3";
+import { Head } from '@inertiajs/vue3';
 </script>
 
 <template>

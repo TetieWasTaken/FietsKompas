@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Link } from "@inertiajs/vue3";
-import { Menu, Route, Info, Newspaper, ChevronDown } from "@lucide/vue";
+import { Link } from '@inertiajs/vue3';
+import { Menu, Route, Info, Newspaper, ChevronDown } from '@lucide/vue';
 
 defineProps<{
     showMobileMenu?: boolean;
@@ -8,14 +8,13 @@ defineProps<{
 }>();
 
 const emit = defineEmits<{
-    (e: "toggle-mobile-menu"): void;
+    (e: 'toggle-mobile-menu'): void;
 }>();
 
-
 const navigation = [
-    { name: "Fietsnieuws", href: "/nieuws", icon: Newspaper },
-    { name: "Fietsroutes", href: "/routes", icon: Route },
-    { name: "Over", href: "/over", icon: Info },
+    { name: 'Fietsnieuws', href: '/nieuws', icon: Newspaper },
+    { name: 'Fietsroutes', href: '/routes', icon: Route },
+    { name: 'Over', href: '/over', icon: Info },
 ];
 </script>
 
@@ -50,17 +49,24 @@ const navigation = [
                         :href="item.href"
                         class="flex items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold text-background-dark hover:bg-white/20"
                     >
-                        <component :is="item.icon" class="size-4" aria-hidden="true" />
+                        <component
+                            :is="item.icon"
+                            class="size-4"
+                            aria-hidden="true"
+                        />
                         {{ item.name }}
                     </Link>
                 </nav>
 
                 <nav class="ml-auto flex items-center gap-3">
                     <div
-                        class="flex rounded-md px-3 py-2 text-base font-medium cursor-pointer"
+                        class="flex cursor-pointer rounded-md px-3 py-2 text-base font-medium"
                     >
                         <h1 class="font-extrabold">NL</h1>
-                        <ChevronDown class="size-6 shrink-0" aria-hidden="true" />
+                        <ChevronDown
+                            class="size-6 shrink-0"
+                            aria-hidden="true"
+                        />
                     </div>
                 </nav>
             </div>
