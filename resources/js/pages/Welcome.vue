@@ -48,7 +48,7 @@ const arrivalPlace = ref<Place | null>(null);
                 <LocationFinder
                     id="arrival"
                     label="Aankomstlocatie"
-                    @select="departurePlace = $event"
+                    @select="arrivalPlace = $event"
                 />
                 <h1 class="text-lg font-medium text-background-dark">
                     Extra opties
