@@ -73,9 +73,7 @@ const navigation = [
         </header>
 
         <main class="pt-16 lg:pl-64">
-            <div class="mx-auto max-w-6xl p-6 lg:p-10">
-                <slot />
-            </div>
+            <slot />
         </main>
     </div>
 </template>

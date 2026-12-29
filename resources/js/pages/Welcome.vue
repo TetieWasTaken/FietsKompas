@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import MainLayout from '@/layouts/MainLayout.vue';
+import Map from '@/components/Map.vue';
 
 import { Head } from '@inertiajs/vue3';
 import { ChevronDown, LucideRefreshCw, Plus, Search } from '@lucide/vue';
@@ -123,10 +124,8 @@ const mobileMenuOpen = ref(false);
             </nav>
         </aside>
 
-        <section class="grid gap-8 lg:grid-cols-[1fr_18rem]">
-            <div>
-                <h1 class="text-4xl font-bold tracking-tight">Tydelijk</h1>
-            </div>
+        <section class="h-[calc(100dvh-4rem)]">
+            <Map />
         </section>
     </MainLayout>
 </template>
