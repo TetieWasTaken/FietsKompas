@@ -194,7 +194,7 @@ class BuildGraph extends Command
             return false;
         }
 
-        if (in_array($bicycle, ['no', 'private', 'dismount'], true)) {
+        if (in_array($bicycle, ['no', 'private', 'dismount', 'use_sidepath'], true)) {
             return false;
         }
 
