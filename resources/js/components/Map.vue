@@ -5,10 +5,22 @@ import 'leaflet/dist/leaflet.css';
 
 type Place = { label: string; lat: number; lon: number };
 
+type RouteNode = {
+    type: 'Feature';
+    properties: Record<string, unknown>;
+    geometry: {
+        type: 'LineString';
+        coordinates: [number, number][];
+    };
+};
+
 const props = defineProps<{
     start: Place | null;
     end: Place | null;
+    route: RouteNode | null;
 }>();
+
+let routeLayer: Leaflet.GeoJSON | null = null;
 
 const mapElement = ref<HTMLDivElement | null>(null);
 let map: Leaflet.Map | null = null;
@@ -44,6 +56,22 @@ function updateMarkers() {
     }
 }
 
+function updateRoute() {
+    if (!L || !map || !routeLayer) return;
+
+    routeLayer.clearLayers();
+
+    if (!props.route) return;
+
+    routeLayer.addData(props.route);
+
+    const bounds = routeLayer.getBounds();
+
+    if (bounds.isValid()) {
+        map.fitBounds(bounds, { padding: [30, 30] });
+    }
+}
+
 onMounted(async () => {
     if (!mapElement.value) return;
 
@@ -59,6 +87,15 @@ onMounted(async () => {
 
     markers = L.layerGroup().addTo(map);
     updateMarkers();
+
+    routeLayer = L.geoJSON(undefined, {
+        style: {
+            color: '#2563eb',
+            weight: 5,
+            opacity: 0.9,
+        },
+    }).addTo(map);
+    updateRoute()
 });
 
 onBeforeUnmount(() => {
@@ -67,6 +104,7 @@ onBeforeUnmount(() => {
 });
 
 watch(() => [props.start, props.end], updateMarkers, { deep: true });
+watch(() => props.route, updateRoute, { deep: true });
 </script>
 
 <template>

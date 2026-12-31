@@ -12,6 +12,73 @@ type Place = { label: string; lat: number; lon: number };
 const mobileMenuOpen = ref(false);
 const departurePlace = ref<Place | null>(null);
 const arrivalPlace = ref<Place | null>(null);
+
+type RouteNode = {
+    type: 'Feature';
+    properties: {
+        distance_meters: number;
+    };
+    geometry: {
+        type: 'LineString';
+        coordinates: [number, number][];
+    };
+};
+
+const route = ref<RouteNode | null>(null);
+const routeError = ref('');
+const routeLoading = ref(false);
+
+async function getRoute() {
+    if (!departurePlace.value || !arrivalPlace.value) {
+        routeError.value = 'Kies een vertreklocatie én aankomstlocatie';
+        return;
+    }
+
+    routeError.value = '';
+    routeLoading.value = true;
+    route.value = null;
+
+    try {
+        const response = await fetch('/api/route', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                'X-CSRF-TOKEN':
+                    document
+                        .querySelector<HTMLMetaElement>('meta[name="csrf-token"]')
+                        ?.content ?? '',
+            },
+            body: JSON.stringify({
+                start: {
+                    lat: departurePlace.value.lat,
+                    lon: departurePlace.value.lon,
+                },
+                end: {
+                    lat: arrivalPlace.value.lat,
+                    lon: arrivalPlace.value.lon,
+                },
+            }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message ?? 'Er is iets misgegaan');
+        }
+
+        route.value = data.route;
+    } catch (error) {
+        routeError.value =
+            error instanceof Error
+                ? error.message
+                : 'Er is iets misgegaan';
+    } finally {
+        routeLoading.value = false;
+    }
+}
+
 </script>
 
 <template>
@@ -102,16 +169,27 @@ const arrivalPlace = ref<Place | null>(null);
                 >
                     <button
                         id="search"
-                        class="min-w-0 flex-1 appearance-none bg-transparent text-xl font-bold text-background-dark outline-none"
+                        type="button"
+                        :disabled="routeLoading"
+                        class="..."
+                        @click="getRoute"
                     >
-                        zoek
+                        {{ routeLoading ? 'Bezig...' : 'Zoek' }}
                     </button>
+
+                    <p v-if="routeError" class="text-sm text-red-700" role="alert">
+                        {{ routeError }}
+                    </p>
                 </div>
             </nav>
         </aside>
 
         <section class="h-[calc(100dvh-4rem)]">
-            <Map :start="departurePlace" :end="arrivalPlace" />
+            <Map
+                :start="departurePlace"
+                :end="arrivalPlace"
+                :route="route"
+            />
         </section>
     </MainLayout>
 </template>
