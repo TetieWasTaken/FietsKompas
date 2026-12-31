@@ -46,9 +46,9 @@ async function getRoute() {
                 'Content-Type': 'application/json',
                 Accept: 'application/json',
                 'X-CSRF-TOKEN':
-                    document
-                        .querySelector<HTMLMetaElement>('meta[name="csrf-token"]')
-                        ?.content ?? '',
+                    document.querySelector<HTMLMetaElement>(
+                        'meta[name="csrf-token"]',
+                    )?.content ?? '',
             },
             body: JSON.stringify({
                 start: {
@@ -71,14 +71,11 @@ async function getRoute() {
         route.value = data.route;
     } catch (error) {
         routeError.value =
-            error instanceof Error
-                ? error.message
-                : 'Er is iets misgegaan';
+            error instanceof Error ? error.message : 'Er is iets misgegaan';
     } finally {
         routeLoading.value = false;
     }
 }
-
 </script>
 
 <template>
@@ -177,7 +174,11 @@ async function getRoute() {
                         {{ routeLoading ? 'Bezig...' : 'Zoek' }}
                     </button>
 
-                    <p v-if="routeError" class="text-sm text-red-700" role="alert">
+                    <p
+                        v-if="routeError"
+                        class="text-sm text-red-700"
+                        role="alert"
+                    >
                         {{ routeError }}
                     </p>
                 </div>
@@ -185,11 +186,7 @@ async function getRoute() {
         </aside>
 
         <section class="h-[calc(100dvh-4rem)]">
-            <Map
-                :start="departurePlace"
-                :end="arrivalPlace"
-                :route="route"
-            />
+            <Map :start="departurePlace" :end="arrivalPlace" :route="route" />
         </section>
     </MainLayout>
 </template>

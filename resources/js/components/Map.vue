@@ -95,7 +95,7 @@ onMounted(async () => {
             opacity: 0.9,
         },
     }).addTo(map);
-    updateRoute()
+    updateRoute();
 });
 
 onBeforeUnmount(() => {
