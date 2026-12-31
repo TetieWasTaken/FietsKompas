@@ -168,10 +168,10 @@ async function getRoute() {
                         id="search"
                         type="button"
                         :disabled="routeLoading"
-                        class="..."
+                        class="min-w-0 flex-1 appearance-none bg-transparent text-xl font-bold text-background-dark outline-none"
                         @click="getRoute"
                     >
-                        {{ routeLoading ? 'Bezig...' : 'Zoek' }}
+                        {{ routeLoading ? 'bezig...' : 'zoek' }}
                     </button>
 
                     <p
