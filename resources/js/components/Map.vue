@@ -35,24 +35,44 @@ function updateMarkers() {
 
     if (props.start) {
         L.circleMarker([props.start.lat, props.start.lon], {
+            pane: 'markerPane',
             radius: 9,
-            color: '#b91c1c',
-            fillColor: '#ef4444',
+            color: '#f7f3ee',
+            fillColor: '#1f2937',
             fillOpacity: 1,
         })
             .bindTooltip('Vertreklocatie')
             .addTo(markers);
+
+        L.circleMarker([props.start.lat, props.start.lon], {
+            pane: 'markerPane',
+            radius: 2,
+            stroke: false,
+            fillColor: '#f7f3ee',
+            fillOpacity: 1,
+            interactive: false,
+        }).addTo(markers);
     }
 
     if (props.end) {
         L.circleMarker([props.end.lat, props.end.lon], {
+            pane: 'markerPane',
             radius: 9,
-            color: '#15803d',
-            fillColor: '#22c55e',
+            color: '#f7f3ee',
+            fillColor: '#C74079',
             fillOpacity: 1,
         })
             .bindTooltip('Aankomstlocatie')
             .addTo(markers);
+
+        L.circleMarker([props.end.lat, props.end.lon], {
+            pane: 'markerPane',
+            radius: 2,
+            stroke: false,
+            fillColor: '#f7f3ee',
+            fillOpacity: 1,
+            interactive: false,
+        }).addTo(markers);
     }
 }
 
@@ -79,23 +99,31 @@ onMounted(async () => {
 
     map = L.map(mapElement.value).setView([52.0907, 5.1214], 12);
 
+    map.createPane('routePane');
+    map.getPane('routePane')!.style.zIndex = '405';
+
+    map.createPane('markerPane');
+    map.getPane('markerPane')!.style.zIndex = '410';
+
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
 
-    markers = L.layerGroup().addTo(map);
-    updateMarkers();
-
     routeLayer = L.geoJSON(undefined, {
+        pane: 'routePane',
         style: {
-            color: '#2563eb',
+            color: '#C74079',
             weight: 5,
             opacity: 0.9,
         },
     }).addTo(map);
+
+    markers = L.layerGroup().addTo(map);
+
     updateRoute();
+    updateMarkers();
 });
 
 onBeforeUnmount(() => {
